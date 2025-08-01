@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch LGPD - Lurian Letícia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInUp 1s ease-out;
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .slide p {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: white;
+            max-width: 900px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .slide ul {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: white;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .slide li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .slide li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .problem-slide {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4757 100%);
+        }
+        
+        .solution-slide {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+        }
+        
+        .market-slide {
+            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+        }
+        
+        .team-slide {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+        }
+        
+        .business-slide {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+        }
+        
+        .differential-slide {
+            background: linear-gradient(135deg, #00cec9 0%, #00b894 100%);
+        }
+        
+        .cta-slide {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: #333;
+            transform: translateY(-2px);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 18px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .highlight-box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .big-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .pain-point {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b9d;
+            transition: transform 0.3s ease;
+        }
+        
+        .pain-point:hover {
+            transform: translateY(-5px);
+        }
+        
+        .solution-point {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 5px solid #00ff88;
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-point:hover {
+            transform: translateY(-3px);
+        }
+        
+        .icon-large {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .card-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        .info-card {
+            flex: 1;
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .shield-icon::before {
+            content: "🛡️";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .chart-icon::before {
+            content: "📊";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .warning-icon::before {
+            content: "⚠️";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .lightbulb-icon::before {
+            content: "💡";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .trophy-icon::before {
+            content: "🏆";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .money-icon::before {
+            content: "💰";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .user-icon::before {
+            content: "👩‍💻";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .rocket-icon::before {
+            content: "🚀";
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #00ff88, #00d4aa);
+            color: #333;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #00d4aa, #00ff88);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #FFD700, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">8</span>
+        </div>
+        
+        <!-- Slide 1: Título -->
+        <div class="slide active">
+            <div class="shield-icon"></div>
+            <h1 class="gradient-text">LGPD PROTEÇÃO</h1>
+            <p style="font-size: 1.8em; margin-bottom: 40px;">Transformando Adequação Legal em Vantagem Competitiva</p>
+            <div class="highlight-box">
+                <p style="font-size: 1.3em;">Por <strong>Lurian Letícia dos Reis</strong></p>
+                <p>Bacharelado em Ciência da Computação - IFSULDEMINAS</p>
+                <p style="margin-top: 15px; color: #FFD700;">Muzambinho, Minas Gerais</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2: O Problema -->
+        <div class="slide problem-slide">
+            <div class="warning-icon"></div>
+            <h2>A DOR QUE EMPRESAS ENFRENTAM</h2>
+            <div class="pain-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">💸 Multas de até R$ 50 MILHÕES</h3>
+                <p>2% do faturamento da empresa por não adequação à LGPD</p>
+            </div>
+            <div class="pain-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">😞 Perda de Confiança dos Clientes</h3>
+                <p>87% dos consumidores deixam de comprar de empresas que não protegem dados</p>
+            </div>
+            <div class="pain-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">⚖️ Processos Jurídicos</h3>
+                <p>Ações judiciais e danos irreversíveis à reputação da marca</p>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Mercado -->
+        <div class="slide market-slide">
+            <div class="chart-icon"></div>
+            <h2>OPORTUNIDADE DE MERCADO GIGANTE</h2>
+            <div class="highlight-box pulse">
+                <div class="big-number">95%</div>
+                <p style="font-size: 1.5em;">das empresas brasileiras ainda NÃO estão adequadas à LGPD</p>
+            </div>
+            <div class="card-container">
+                <div class="info-card">
+                    <h3 style="color: #FFD700; font-size: 2em;">6,2 MI</h3>
+                    <p>empresas ativas no Brasil precisando de adequação</p>
+                </div>
+                <div class="info-card">
+                    <h3 style="color: #FFD700; font-size: 2em;">R$ 2,8 BI</h3>
+                    <p>mercado de segurança digital em crescimento</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Nossa Solução -->
+        <div class="slide solution-slide">
+            <div class="lightbulb-icon"></div>
+            <h2>NOSSA SOLUÇÃO COMPLETA</h2>
+            <div class="solution-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">🔍 Consultoria Especializada</h3>
+                <p>Análise completa dos processos e adequação total à LGPD</p>
+            </div>
+            <div class="solution-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">🎓 Treinamento de Equipes</h3>
+                <p>Capacitação prática para implementação e manutenção da conformidade</p>
+            </div>
+            <div class="solution-point">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">📞 Suporte Jurídico Contínuo</h3>
+                <p>Acompanhamento permanente e atualizações conforme mudanças na legislação</p>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Diferenciais -->
+        <div class="slide differential-slide">
+            <div class="trophy-icon"></div>
+            <h2>NOSSOS DIFERENCIAIS ÚNICOS</h2>
+            <ul style="font-size: 1.4em;">
+                <li>🎯 Formação técnica em Ciência da Computação</li>
+                <li>🔒 Especialização em privacidade e segurança digital</li>
+                <li>⚡ Metodologia prática e adaptável para cada negócio</li>
+                <li>💵 Preços acessíveis especialmente para PMEs</li>
+                <li>🛠️ Suporte técnico especializado e personalizado</li>
+                <li>📧 Canal exclusivo para dúvidas (lgpd@empresa.com)</li>
+                <li>📱 Atendimento online 24/7</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6: Modelo de Negócio -->
+        <div class="slide business-slide">
+            <div class="money-icon"></div>
+            <h2>MODELO DE NEGÓCIO TRANSPARENTE</h2>
+            <div class="card-container">
+                <div class="info-card">
+                    <h3 style="color: #2d3436;">🔍 CONSULTORIA</h3>
+                    <p>Diagnóstico completo e adequação inicial</p>
+                    <div class="big-number" style="font-size: 2.5em; color: #2d3436;">R$ 5.000</div>
+                </div>
+                <div class="info-card">
+                    <h3 style="color: #2d3436;">🎓 TREINAMENTO</h3>
+                    <p>Capacitação completa de equipes</p>
+                    <div class="big-number" style="font-size: 2.5em; color: #2d3436;">R$ 2.500</div>
+                </div>
+                <div class="info-card">
+                    <h3 style="color: #2d3436;">🛡️ SUPORTE</h3>
+                    <p>Acompanhamento mensal contínuo</p>
+                    <div class="big-number" style="font-size: 2.5em; color: #2d3436;">R$ 800/mês</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Equipe -->
+        <div class="slide team-slide">
+            <div class="user-icon"></div>
+            <h2>QUEM ESTÁ POR TRÁS DA SOLUÇÃO</h2>
+            <div class="highlight-box">
+                <h3 style="color: #FFD700; font-size: 2.5em;">Lurian Letícia dos Reis</h3>
+                <p style="font-size: 1.4em; margin: 20px 0;">📚 Estudante de Bacharelado em Ciência da Computação</p>
+                <p style="font-size: 1.4em; margin: 20px 0;">🏫 IFSULDEMINAS - Campus Muzambinho</p>
+                <p style="font-size: 1.3em; margin: 20px 0;">🌟 Apaixonada por tecnologia, privacidade e segurança digital</p>
+                <div class="highlight-box" style="margin-top: 30px; background: rgba(255,255,255,0.2);">
+                    <p style="font-style: italic; font-size: 1.2em;">
+                        "Criei esta solução para ajudar empresas a se adequarem à LGPD de forma simples, prática e eficiente. Minha missão é transformar a proteção de dados em vantagem competitiva!"
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Call to Action -->
+        <div class="slide cta-slide">
+            <div class="rocket-icon"></div>
+            <h2 style="color: #00ff88;">VAMOS PROTEGER SUA EMPRESA AGORA?</h2>
+            <div class="highlight-box">
+                <p style="font-size: 1.6em; margin-bottom: 30px;">
+                    ⏰ Não espere a fiscalização chegar. Garanta a adequação da sua empresa HOJE!
+                </p>
+                <div class="card-container" style="margin: 40px 0;">
+                    <div class="info-card">
+                        <h3 style="color: #00ff88;">📧 E-mail</h3>
+                        <p style="font-size: 1.2em;">lgpd@empresa.com</p>
+                    </div>
+                    <div class="info-card">
+                        <h3 style="color: #00ff88;">📞 Telefone</h3>
+                        <p style="font-size: 1.2em;">0800 123 456</p>
+                    </div>
+                    <div class="info-card">
+                        <h3 style="color: #00ff88;">💻 Atendimento</h3>
+                        <p style="font-size: 1.2em;">Online 24/7</p>
+                    </div>
+                </div>
+                <button class="cta-button pulse" onclick="alert('🎉 Vamos começar! Entre em contato conosco!')">
+                    QUERO ADEQUAR MINHA EMPRESA À LGPD
+                </button>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousSlide()">← Anterior</button>
+            <button class="nav-btn" onclick="nextSlide()">Próximo →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+        
+        // Navegação por clique
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('nav-btn') || e.target.classList.contains('cta-button')) return;
+            
+            const rect = window.innerWidth;
+            if (e.clientX > rect / 2) {
+                nextSlide();
+            } else {
+                previousSlide();
+            }
+        });
+        
+        // Adiciona efeitos visuais dinâmicos
+        setInterval(() => {
+            const icons = document.querySelectorAll('[class*="icon"]::before');
+            icons.forEach(icon => {
+                if (Math.random() > 0.7) {
+                    icon.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        icon.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
